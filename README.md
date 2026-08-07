@@ -12,10 +12,10 @@ An enterprise, paper-grade unsupervised customer behavioral segmentation platfor
 
 ```mermaid
 flowchart TD
-    A[Customer Behavioral Features] --> B[Deep Tabular Autoencoder]
-    B -->|Non-linear Latent Vector| C[UMAP Dimensionality Reduction]
+    A[Customer Behavioral Features] --> B[Deep Tabular Autoencoder L1 Reg]
+    B -->|Non-linear Latent Bottleneck| C[UMAP Dimensionality Reduction]
     C -->|2D Manifold Embedding| D[HDBSCAN Density Clustering]
-    D -->|Cluster Labels & Noise Rejection| E[Cohort Retention Analyzer]
+    D -->|Cluster Labels & Noise Rejection| E[Cohort Retention & LTV Estimator]
     E --> F[Business Recommendation Rule Engine]
     F --> G[Panel HoloViz Executive Dashboard UI]
 ```
