@@ -1,0 +1,9 @@
+autoencoder:
+  input_dim: 15
+  latent_dim: 4
+  epochs: 50
+  batch_size: 64
+
+hdbscan:
+  min_cluster_size: 15
+  min_samples: 5
