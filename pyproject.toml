@@ -4,24 +4,35 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "customer-behaviour-lab"
-version = "1.0.0"
-description = "Advanced Customer Behavioral Segmentation with Autoencoders, UMAP & HDBSCAN"
-authors = [{ name = "Paloma Bas Fernández", email = "palomabasfer@gmail.com" }]
+version = "2.0.0"
+description = "Customer segmentation, cohorts and lifetime value on real retail transactions"
+authors = [{ name = "Paloma Bas Fernández" }]
 readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.9"
 dependencies = [
-    "numpy>=1.21.0",
-    "pandas>=1.3.0",
-    "pytest>=7.0.0",
-    "panel>=1.0.0",
-    "pyyaml>=6.0"
+    "numpy<2", "scipy", "pandas>=2", "scikit-learn>=1.3", "lightgbm>=4", "openpyxl",
+    "matplotlib", "pyyaml",
 ]
+
+[project.optional-dependencies]
+app = ["fastapi", "uvicorn"]
+dev = ["fastapi", "uvicorn", "httpx", "pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+customer_lab = ["app/static/*"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py39"
+
+[tool.ruff.lint.per-file-ignores]
+"src/customer_lab/report.py" = ["E501"]
 
 [tool.pytest.ini_options]
-minversion = "6.0"
-addopts = "-ra -q"
+addopts = "-q"
 testpaths = ["tests"]
+pythonpath = ["src"]

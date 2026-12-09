@@ -1,0 +1,8 @@
+results_dir: results/smoke
+data_dir: data/smoke
+stability_repeats: 2
+n_bootstrap: 50
+min_cluster_size: 15
+k_range: [2, 3, 4]
+ae_iterations: 60
+lgbm_trees: 30

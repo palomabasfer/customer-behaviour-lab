@@ -1,16 +1,32 @@
-.PHONY: install lint test run-dashboard docker-build
+PY ?= python
+export PYTHONPATH := src
+
+.PHONY: install data benchmark report app test lint smoke clean
 
 install:
-	pip install -e .
+	$(PY) -m pip install -e ".[app,dev]"
 
-lint:
-	python3 -m ruff check src tests || true
+data:  ## download Online Retail II (about 45 MB zip, checksum-verified); first load converts the xlsx (~2 min)
+	$(PY) -c "from customer_lab.data import download_retail, load_transactions; download_retail('data/raw'); load_transactions('data/raw')"
+
+benchmark:  ## three experiments; about 10 minutes on a laptop CPU, resumable
+	$(PY) scripts/run_benchmark.py
+
+report:  ## tables, figures and the README results block
+	$(PY) scripts/make_report.py
+
+app:
+	$(PY) -m customer_lab.app
 
 test:
-	pytest tests/ --cov=src
+	$(PY) -m pytest -q
 
-run-dashboard:
-	python3 dashboards/panel_app.py
+lint:
+	ruff check src tests scripts
+	ruff format --check src tests scripts
 
-docker-build:
-	docker build -t customer-behaviour-lab:latest .
+smoke:  ## whole pipeline on invented toy tables: no download
+	$(PY) scripts/smoke.py
+
+clean:
+	rm -rf results/smoke .pytest_cache .ruff_cache
