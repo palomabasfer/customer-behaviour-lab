@@ -23,7 +23,7 @@ dev = ["fastapi", "uvicorn", "httpx", "pytest", "ruff"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-customer_lab = ["app/static/*"]
+customer_lab = ["app/static/*", "app/static/fonts/*"]
 
 [tool.ruff]
 line-length = 100

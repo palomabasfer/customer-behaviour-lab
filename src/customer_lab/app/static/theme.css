@@ -1,0 +1,26 @@
+/* This app's own look: fonts, palette and layout on top of the structural rules in style.css. */
+@font-face { font-family: "Fraunces"; font-weight: 400; font-display: swap; src: url("fonts/fraunces-400.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 600; font-display: swap; src: url("fonts/fraunces-600.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 400; font-display: swap; src: url("fonts/dm-sans-400.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 600; font-display: swap; src: url("fonts/dm-sans-600.woff2") format("woff2"); }
+:root { --bg: #1c1914; --bg-2: #23201a; --surface: #282419; --surface-2: #343023; --line: #4d4634; --line-soft: #3b3628; --text: #f4edda; --muted: #c0b597; --faint: #8d8367; --accent: #e98a5b; --accent-2: #b9c46a; --ink-on-accent: #2b0e00; --grid: rgba(192,181,151,.14); --glow: rgba(233,138,91,.18); --shadow: none; --logistic: #5497d7; --forest: #ad7e37; --boosting: #556c23; --cal: #e3637a; --oracle: #a2977a; --bad: #e8705a; --good: #8fb04a; --font: "DM Sans", system-ui, sans-serif; --head: "Fraunces", Georgia, serif; --mono: ui-monospace, Menlo, monospace; color-scheme: dark; }
+:root[data-theme="light"] { --bg: #f4eedf; --bg-2: #ebe3ce; --surface: #fffaee; --surface-2: #efe7d3; --line: #d3c7a8; --line-soft: #e4dabf; --text: #2b2416; --muted: #665a40; --faint: #938668; --accent: #b4451c; --accent-2: #556b2f; --ink-on-accent: #fffaee; --grid: rgba(102,90,64,.15); --glow: rgba(180,69,28,.13); --shadow: none; --logistic: #2286a8; --forest: #845600; --boosting: #638b12; --cal: #bb325e; --oracle: #7d7052; --bad: #b23b22; --good: #4a6a16; color-scheme: light; }
+h1, h2, h3 { font-family: var(--head); }
+:root { --radius: 4px 28px 4px 28px; --radius-sm: 4px 14px; }
+body { background-image: none; font-size: 16px; }
+main, .footer { max-width: 1140px; }
+.topbar { position: static; background: none; backdrop-filter: none; border: 0; border-bottom: 1px solid var(--line); max-width: 1140px; margin: 0 auto; padding-top: 26px; padding-bottom: 0; align-items: flex-end; }
+.brand { font-family: var(--head); font-style: italic; font-size: 28px; font-weight: 600; padding-bottom: 8px; } .brand svg { display: none; }
+.tabs { justify-content: flex-end; gap: 0; } .tabs a { border-radius: 14px 14px 0 0; padding: 11px 18px; font-size: 15px; border: 1px solid transparent; border-bottom: 0; }
+.tabs a.active { background: var(--text); color: var(--bg); box-shadow: none; }
+.top-actions { padding-bottom: 6px; } .icon-btn { border-radius: 999px; background: none; }
+h1, h2, h3, .kpi .value, .bigp { font-family: var(--head); font-weight: 600; } h1 { font-size: clamp(36px, 5.4vw, 64px); line-height: 1.04; } h2 { font-size: 32px; font-weight: 400; font-style: italic; }
+.hero { grid-template-columns: 1.4fr .6fr; align-items: end; border-bottom: 1px solid var(--line); padding: 36px 0; } @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+.hero h1 .grad { background: none; color: var(--accent); font-style: italic; }
+.hero > .card { background: var(--accent-2); color: var(--bg); --muted: var(--bg); --accent: var(--bg); border: 0; }
+.hero > .card .badge { background: var(--bg); color: var(--text); }
+.card { border: 1px solid var(--line); box-shadow: none; }
+.grid.cols-4 { gap: 0; border-bottom: 1px solid var(--line); }
+.kpi { background: none; border: 0; border-left: 1px solid var(--line); border-radius: 0; } .kpi:first-child { border-left: 0; padding-left: 0; } .kpi::after { display: none; } .kpi .value { font-size: 48px; color: var(--kpi, var(--accent)); }
+.btn { border-radius: 999px; } .btn.primary { background: var(--text); color: var(--bg); }
+.eyebrow { letter-spacing: .2em; }
